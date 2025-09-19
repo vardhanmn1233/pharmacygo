@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma Direct - Profile</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <style>
+        /* Reset & basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #f0f6fb;
+            color: #333;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("bg.png") no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(0.7px);
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2d7d32;
+        }
+
+        header .search-bar {
+            flex-grow: 0.8;
+            margin: 0 20px;
+        }
+
+        header .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d3d3d3;
+            border-radius: 4px;
+            font-size: 1rem;
+            background: #f1f1f1;
+            outline: none;
+        }
+
+        .header-nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #2d7d32; /* Consistent with homepage */
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .header-nav a:hover {
+            color: #1a5e1a;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart {
+            position: relative;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #2d7d32;
+            color: #fff;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        .profile {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #2d7d32;
+            transition: transform 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.2s ease-in;
+        }
+
+        .profile:hover .profile-dropdown {
+            display: flex;
+        }
+
+        .profile-dropdown a {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .profile-dropdown a:hover {
+            background: #f0f6fb;
+            color: #2d7d32;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Profile Section */
+        .profile-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-section h2 {
+            font-size: 1.8rem;
+            color: #2d7d32;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-details {
+            margin-bottom: 20px;
+        }
+
+        .profile-details p {
+            font-size: 1rem;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .profile-details .label {
+            font-weight: 600;
+            color: #2d7d32;
+        }
+
+        .order-history {
+            margin-top: 20px;
+        }
+
+        .order-history h3 {
+            font-size: 1.3rem;
+            color: #2d7d32;
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .account-actions button {
+            background: #2d7d32;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .account-actions button:hover {
+            background: #1a5e1a;
+        }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 40px;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #2d7d32;
+            font-weight: 500;
+            margin: 0 15px;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #1a5e1a;
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            header .search-bar {
+                margin: 10px 0;
+                width: 100%;
+            }
+
+            .header-nav,
+            .header-right {
+                margin-top: 10px;
+            }
+
+            .header-nav a {
+                margin: 0 10px;
+            }
+
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .order-item p {
+                margin: 5px 0;
+            }
+
+            .account-actions {
+                flex-direction: column;
+            }
+
+            .account-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">🩺 Pharmacygoo</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search for Products, Brands and More">
+        </div>
+        <div class="header-nav">
+            <a href="home.html">🏠 Home</a>
+            <a href="categories.html">🗂️ Categories</a>
+            <a href="prescriptions.html">📋 Prescriptions</a>
+        </div>
+        <div class="header-right">
+            <div class="cart">
+                <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+            </div>
+            <div class="profile">
+                <img src="profile.gif" alt="Profile" class="profile-img">
+                <div class="profile-dropdown">
+                    <a href="profile.html">My Account</a>
+                    <a href="orders.html">Orders</a>
+                    <a href="#" id="logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <h2>My Profile</h2>
+        <div class="profile-card">
+            <div class="profile-details" id="profileDetails">
+                <p><span class="label">Name:</span> <span id="userName"></span></p>
+                <p><span class="label">Email:</span> <span id="userEmail"></span></p>
+                <p><span class="label">Phone:</span> <span id="userPhone"></span></p>
+                <p><span class="label">Address:</span> <span id="userAddress">Not provided</span></p>
+            </div>
+            <div class="order-history">
+                <h3>Order History</h3>
+                <div id="orderList">
+                    <!-- Orders will be dynamically populated -->
+                </div>
+            </div>
+            <div class="account-actions">
+                <button onclick="alert('Edit Profile functionality coming soon!')">Edit Profile</button>
+                <button onclick="alert('Change Password functionality coming soon!')">Change Password</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <p>&copy; 2025 Pharma Direct. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const loggedInUserEmail = sessionStorage.getItem('loggedInUserEmail');
+        if (!loggedInUserEmail) {
+            alert('Please log in to view your profile.');
+            window.location.href = 'login.html';
+        }
+
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        // Update cart count display
+        function updateCartCount() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = cartCount;
+        }
+
+        // Load user data from localStorage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const user = users.find(u => u.email === loggedInUserEmail);
+
+        if (user) {
+            document.getElementById('userName').textContent = `${user.firstName} ${user.lastName}`;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('userPhone').textContent = user.phone || 'Not provided';
+        } else {
+            alert('User data not found. Please log in again.');
+            window.location.href = 'login.html';
+        }
+
+        // Load order history (sample data for demo)
+        const orders = JSON.parse(localStorage.getItem('orders')) || [
+            { id: '001', name: 'MediCough Syrup', price: 10.99, date: 'Sep 15, 2025', status: 'Delivered' },
+            { id: '002', name: 'Vitamin C (2)', price: 11.98, date: 'Sep 10, 2025', status: 'Shipped' }
+        ];
+
+        const orderList = document.getElementById('orderList');
+        orders.forEach(order => {
+            const orderItem = document.createElement('div');
+            orderItem.className = 'order-item';
+            orderItem.innerHTML = `
+                <p>Order #${order.id} - ${order.name} - $${order.price.toFixed(2)} - ${order.date}</p>
+                <p>Status: ${order.status}</p>
+            `;
+            orderList.appendChild(orderItem);
+        });
+
+        // Profile dropdown toggle for mobile
+        const profile = document.querySelector('.profile');
+        const dropdown = document.querySelector('.profile-dropdown');
+        profile.addEventListener('click', () => {
+            dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!profile.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout').addEventListener('click', () => {
+            sessionStorage.removeItem('loggedInUserEmail');
+            alert('Logged out successfully!');
+            window.location.href = 'login.html';
+        });
+
+        // Basic search functionality (redirect or filter on homepage)
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            const searchTerm = e.target.value.trim();
+            if (searchTerm) {
+                window.location.href = `home.html?search=${encodeURIComponent(searchTerm)}`;
+            }
+        });
+    </script>
+</body>
+</html>
